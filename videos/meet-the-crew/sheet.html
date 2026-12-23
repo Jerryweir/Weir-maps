@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=../shared/toon.css><canvas id=c width=2560 height=1180></canvas><script src=../shared/toon.js></script><script src=../shared/rig.js></script><script>
+const D=[{k:'driller',n:'FRANKY',r:'THE DRILLER',bg:'#f3c48f',co:'KEYSTONE CIVIL',f:['Built like the rig he runs','Calm. Deadpan. Seen it all.','Toothpick never leaves','Deep, slow voice'],q:'“Hopefully on purpose.”'},{k:'locator',n:'MARV',r:'THE UTILITY LOCATOR',bg:'#dfe8a0',co:'KEYSTONE CIVIL',f:['Tall, skinny, always right','By the book. Slightly nervous.','Back pocket full of flags','Higher, precise voice'],q:'“Nobody listens to me.”'},{k:'tracker',n:'DALE',r:'THE DRILL LOCATOR',bg:'#a9d3dc',f:['Short, cocky, never lost','Talks in depth and pitch','Shades on. Even at night.','Quick, confident voice'],q:'“Trust the numbers.”'},{k:'insp',n:'JOHN',r:'THE INSPECTOR',bg:'#d9ccb0',co:'CORNERSTONE',f:['Neat, gray, unshakable','Says less than he sees','Writes everything down','Even, dry voice'],q:'“Never just a little settling.”'}];
+window.sheet=()=>{boil=1;id=0;D.forEach((d,i)=>{const X=i*640,m=X+320;c.fillStyle=d.bg;c.fillRect(X,0,640,1180);if(i){c.fillStyle=INK;c.fillRect(X-4,0,8,1180)}
+ T(d.n,m,95,150,{f:'Bebas',ls:4});T(d.r,m,185,56,{f:'Bebas',ls:4,col:'#5d4a2a'});c.fillStyle='rgba(0,0,0,.13)';c.beginPath();c.ellipse(m,832,170,20,0,0,7);c.fill();
+ c.save();c.translate(m,832);c.scale(.93,.93);c.translate(-m,-832);const o={T:1.1,seed:i,x:m,y:830,kind:d.k};
+ if(i==0){person({...o,look:.15,brow:.6,hl:[-8,132],pl:'grip',hr:[8,132],pr:'grip'})}
+ if(i==1){const p=person({...o,look:-.2,brow:1.2,worry:1,hl:[-112,72],pl:'grip',hr:[48,100],pr:'grip'});flagpin(p.l.e[0],p.l.e[1]+22,'#f5821f',125);wand(p.r.e,0)}
+ if(i==2){const p=person({...o,look:.15,brow:.8,mouth:'smirk',hl:[-8,132],pl:'grip',hr:[52,96],pr:'grip'});receiver(p.r.e,0)}
+ if(i==3){const p=person({...o,look:-.25,ly:.2,brow:.7,mouth:'smirk',hl:[26,96],pl:'grip',hr:[70,72],pr:'grip'});clipboard([p.l.e[0]-22,p.l.e[1]+8]);L([[p.r.e[0]-10,p.r.e[1]+20],[p.r.e[0]+12,p.r.e[1]-32]],{w:9,col:GOLD})}
+ c.restore();d.f.forEach((s,j)=>T(s,m,895+j*50,42));T(d.q,m,1120,54,{col:'#7a2f1c'})})};
+</script>
